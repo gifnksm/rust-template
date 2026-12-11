@@ -38,47 +38,47 @@ url_api = "https://api.github.com/repos/editorconfig-checker/editorconfig-checke
 provenance = "github-attestations"
 
 [[tools."github:cargo-generate/cargo-generate"]]
-version = "0.26.0"
+version = "0.26.1"
 backend = "github:cargo-generate/cargo-generate"
-specifiers = ["v0.26.0"]
+specifiers = ["v0.26.1"]
 
 [tools."github:cargo-generate/cargo-generate"."platforms.linux-arm64"]
-checksum = "sha256:7a3d11129b12b30694ec8c4356face44570ac23c3e7f039012df5d229c6d8c66"
+checksum = "sha256:af131dc1c284cfa66276ea9a0606a1bf3f93ac6306f6dba085b83c0638c7c53b"
 checksum_source = "mise-versions"
-url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.0/cargo-generate-v0.26.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/693735315"
+url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.1/cargo-generate-v0.26.1-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/850345703"
 
 [tools."github:cargo-generate/cargo-generate"."platforms.linux-x64"]
-checksum = "sha256:67933b2bc504cbf7a1170b4543eaf081a071de45ebc970ec9bef9558941559bb"
+checksum = "sha256:9767c05c71d9e651180af4c7fca3720a5ed2079b720e20ec0d8f566a68944d73"
 checksum_source = "mise-versions"
-url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.0/cargo-generate-v0.26.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/693731481"
+url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.1/cargo-generate-v0.26.1-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/850336705"
 
 [tools."github:cargo-generate/cargo-generate"."platforms.macos-arm64"]
-checksum = "sha256:1bec95b01ac7a5d43d2a8ece6d5a88e1ccb4066584ac9a59ff613a66364b2fe6"
+checksum = "sha256:9bf357ae5014762b9901dabd159256ce0a5f9a1164baafa4a61b7975b5d6e879"
 checksum_source = "mise-versions"
-url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.0/cargo-generate-v0.26.0-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/693736698"
+url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.1/cargo-generate-v0.26.1-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/850327375"
 
 [tools."github:cargo-generate/cargo-generate"."platforms.windows-x64"]
-checksum = "sha256:4ac7ebfcd6fdfbd1cb671af793b90c022b8da19d5fe49ed1c539e640c2eb881e"
+checksum = "sha256:a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166"
 checksum_source = "mise-versions"
-url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.0/cargo-generate-v0.26.0-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/693731107"
+url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.1/cargo-generate-v0.26.1-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/850339717"
 
 [[tools."github:cargo-generate/cargo-generate"]]
-version = "0.26.0"
+version = "0.26.1"
 backend = "github:cargo-generate/cargo-generate"
-specifiers = ["v0.26.0"]
+specifiers = ["v0.26.1"]
 
 [tools."github:cargo-generate/cargo-generate".options]
 asset_pattern = "cargo-generate-v{{ version }}-x86_64-pc-windows-msvc.tar.gz"
 
 [tools."github:cargo-generate/cargo-generate"."platforms.windows-arm64"]
-checksum = "sha256:4ac7ebfcd6fdfbd1cb671af793b90c022b8da19d5fe49ed1c539e640c2eb881e"
+checksum = "sha256:a0b3ecf69fe6da400d0a0e59519f78ee3236a72bc96f3d7079e07ed7d47f1166"
 checksum_source = "mise-versions"
-url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.0/cargo-generate-v0.26.0-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/693731107"
+url = "https://github.com/cargo-generate/cargo-generate/releases/download/v0.26.1/cargo-generate-v0.26.1-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/cargo-generate/cargo-generate/releases/assets/850339717"
 
 [[tools.jactionlint]]
 version = "2.7.1"
