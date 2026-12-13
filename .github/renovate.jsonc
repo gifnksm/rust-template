@@ -16,20 +16,6 @@
     "managerFilePatterns": ["/^template/Cargo(\\.(bin|lib))?\\.toml$/"]
   },
 
-  "packageRules": [
-    {
-      "description": "Skip minimum release age checks for GitHub runners because the datasource does not provide release timestamps",
-      "matchDatasources": ["github-runners"],
-      "minimumReleaseAge": null
-    },
-    {
-      "description": "Disable mise lock file maintenance",
-      "matchManagers": ["mise"],
-      "matchUpdateTypes": ["lockFileMaintenance"],
-      "enabled": false
-    }
-  ],
-
   "customManagers": [
     {
       // Parse matrix runner labels as YAML so formatting and comments do not affect extraction.
