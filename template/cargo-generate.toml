@@ -2,7 +2,7 @@
 post = ["post-script.rhai"]
 
 [template]
-exclude = [".github/workflows/*.yml", ".mise/tasks/*.toml", "mise.*.toml"]
+exclude = [".github/workflows/*.yml", ".config/mise/tasks/*.toml", ".config/mise/config.*.toml"]
 
 [conditional.'crate_type == "lib"']
 ignore = ["src/main.rs", "scripts/build-dist", "about.toml", "about.hbs", ".cargo/config.toml"]
