@@ -107,7 +107,7 @@ runs:
         ../tests/scripts/run_ci "${CRATE_TYPE}"
       env:
         CRATE_TYPE: ${{ inputs.crate-type }}
-        JACTIONLINT_ONLINE: 1
+        ARBITRE_ONLINE: 1
         GITHUB_TOKEN: ${{ inputs.github-token }}
       shell: bash
     - name: Reset local commit
