@@ -16,6 +16,15 @@
     "managerFilePatterns": ["/^template/Cargo(\\.(bin|lib))?\\.toml$/"]
   },
 
+  "packageRules": [
+    {
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["clap", "clap_*", "clap-*"],
+      "groupName": "clap crates",
+      "separateMajorMinor": false
+    }
+  ],
+
   "customManagers": [
     {
       // Parse matrix runner labels as YAML so formatting and comments do not affect extraction.
