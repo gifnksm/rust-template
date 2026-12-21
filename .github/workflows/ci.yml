@@ -54,7 +54,7 @@ jobs:
         shell: bash
       - name: CI check
         env:
-          JACTIONLINT_ONLINE: 1
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           cd "${PROJECT_NAME}"
@@ -103,7 +103,7 @@ jobs:
           persist_github_token: true
       - run: mise run lint:workflow
         env:
-          JACTIONLINT_ONLINE: 1
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
 
