@@ -7,6 +7,14 @@
 
 {% if crate_type == "lib" -%}
 <!-- cargo-sync-rdme rustdoc -->
+
+## Minimum Supported Rust Version (MSRV)
+
+The minimum supported Rust version is **Rust 1.94.0**.
+
+While a crate is a pre-release status (0.x.x) it may have its MSRV bumped in a
+patch release. Once a crate has reached 1.x, any MSRV bump will be accompanied
+by a new minor version.
 {%- else -%}
 {{ project-description }}
 
@@ -55,26 +63,13 @@ cargo install --git https://github.com/{{gh-username}}/{{project-name}}.git {{ p
 
 {%- endif %}
 
-## Minimum Supported Rust Version (MSRV)
-
-The minimum supported Rust version is **Rust 1.94.0**.
-
-While a crate is a pre-release status (0.x.x) it may have its MSRV bumped in a
-patch release. Once a crate has reached 1.x, any MSRV bump will be accompanied
-by a new minor version.
-
 ## License
 
-This project is licensed under either of
+This project is licensed under either of [Apache License, Version 2.0] or
+[MIT license] at your option.
 
-* Apache License, Version 2.0 ([LICENSE-APACHE] or
-  <http://www.apache.org/licenses/LICENSE-2.0>)
-* MIT license ([LICENSE-MIT] or <http://opensource.org/licenses/MIT>)
-
-at your option.
-
-[LICENSE-APACHE]: LICENSE-APACHE
-[LICENSE-MIT]: LICENSE-MIT
+[Apache License, Version 2.0]: LICENSE-APACHE
+[MIT license]: LICENSE-MIT
 
 ## Contribution
 
