@@ -56,7 +56,7 @@ runs:
       with:
         github_token: ${{ inputs.github-token }}
         persist_github_token: true
-    - run: MISE_LOCKED=false cargo generate --name "${PROJECT_NAME}" --path "template" --template-values-file tests/template_values.toml "--${CRATE_TYPE}" --allow-commands
+    - run: MISE_LOCKED=false cargo generate --name "${PROJECT_NAME}" --path "template" --template-values-file tests/template_values.toml "--${CRATE_TYPE}" --force-git-init --allow-commands
       env:
         GH_TOKEN: ${{ inputs.github-token }}
         PROJECT_NAME: ${{ steps.project.outputs.name }}

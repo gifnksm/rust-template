@@ -17,6 +17,8 @@ bin | lib) ;;
 esac
 
 export MISE_TRUSTED_CONFIG_PATHS="$PWD"
+# Let rustup install the components from rust-toolchain.toml before tasks run in parallel.
+rustup toolchain install --no-self-update
 mise run ci
 archive="$(mise run build:dist)"
 if [[ "${crate_type}" == "bin" ]]; then
