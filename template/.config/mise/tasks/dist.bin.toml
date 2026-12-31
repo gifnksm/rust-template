@@ -1,3 +1,0 @@
-["build:dist"]
-description = "Build release artifacts for distribution"
-run = "./scripts/build-dist"

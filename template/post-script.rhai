@@ -1,11 +1,6 @@
 let file_map = [
-    #{ target: ".cargo/config.toml", bin: ".cargo/config.bin.toml", lib: ".cargo/config.lib.toml" },
-    #{ target: ".github/workflows/ci.yml", bin: ".github/workflows/ci.bin.yml", lib: ".github/workflows/ci.lib.yml" },
-    #{ target: ".github/workflows/reusable-build-dist.yml", bin: ".github/workflows/reusable-build-dist.bin.yml", lib: () },
-    #{ target: ".github/workflows/release.yml", bin: ".github/workflows/release.bin.yml", lib: ".github/workflows/release.lib.yml" },
     #{ target: "Cargo.toml", bin: "Cargo.bin.toml", lib: "Cargo.lib.toml" },
-    #{ target: ".config/mise/config.toml", bin: ".config/mise/config.bin.toml", lib: ".config/mise/config.lib.toml" },
-    #{ target: ".config/mise/tasks/dist.toml", bin: ".config/mise/tasks/dist.bin.toml", lib: () },
+    #{ target: ".config/dist/default.json", bin: ".config/dist/default.bin.json", lib: ".config/dist/default.lib.json" },
 ];
 
 let crate_type = variable::get("crate_type");

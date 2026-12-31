@@ -28,9 +28,7 @@ development tasks. Binary projects also include packaging and distribution.
   support for [`cargo-binstall`][cargo-binstall]. Binaries embed dependency
   information through [`cargo-auditable`][cargo-auditable].
 
-See the release workflows for [binary crates][release-bin] and
-[library crates][release-lib], and the
-[distribution build matrix][dist-workflow].
+See the [release workflow][release].
 
 ### Quality and Compatibility
 
@@ -48,8 +46,7 @@ See the release workflows for [binary crates][release-bin] and
   policies, unused dependencies, and repository files, with coverage reports
   uploaded to [Codecov].
 
-See the CI workflows for [binary crates][ci-bin] and [library crates][ci-lib],
-and the [shared scheduled audit workflow][audit].
+See the [CI workflow][ci] and the [scheduled audit workflow][audit].
 
 ### Development and Maintenance
 
@@ -119,10 +116,12 @@ release workflows. Complete both configurations before your
 
    * Enable [immutable releases] in the repository settings.
    * Create a `crates-io` environment with required approval and a deployment
-     policy allowing tags matching `v[0-9]*`.
+     policy allowing tags matching `v[0-9]*` for releases of the root crate.
    * Add branch and tag rulesets to protect `main` and release tags. Use
-     `ci-complete` as the required CI status check, and allow release
+     `ci-complete` as the required CI status check for `main` and allow release
      maintainers to create release tags.
+   * For each crate you release with a named tag, add its pattern to both the
+     environment and the tag ruleset, such as `lcov-v[0-9]*`.
 
 3. Verify the settings with
    [`check-github-settings`](./scripts/check-github-settings). From a separate
@@ -139,8 +138,10 @@ release workflows. Complete both configurations before your
 
 > [!NOTE]
 > The checker uses the template author's repository configuration. Adapt the
-> [expected settings](./etc/) to your reviewers and permissions, particularly
-> for team or organization repositories.
+> [expected settings](./etc/) to your reviewers and permissions. The provided
+> tag expectations cover `v[0-9]*`. If you use named release tags, review the
+> reported tag differences and verify each crate's pattern in both GitHub
+> settings.
 
 Enable [Renovate] and [Codecov] for the generated repository if you want
 dependency update pull requests and hosted coverage reports.
@@ -207,20 +208,50 @@ contribution guidelines.
 | `mise run test:rust` | Run Rust tests |
 | `mise run format:rust` | Format Rust code |
 | `mise run sync:markdown` | Synchronize the README |
-| `mise run build:dist` | Build a host-platform archive (binary projects) |
+| `mise run build:dist` | Build a host-platform archive when there is one distribution config |
 | `mise tasks ls` | List available tasks |
+
+### Distribution Archives
+
+CI builds each enabled distribution in `.config/dist/` for every target. Use
+`default.json` for a tag like `v1.2.3` and `tools.json` for `tools-v1.2.3`. Set
+`"enabled": false` to skip distribution builds for that config. A release
+requires the config for its tag. With `"enabled": true`, `archive-name` supplies
+the archive base name. List the crates to build in `dist-packages`, with a
+`build-args` array for each crate. Use `include` for files such as the README
+and licenses. Paths are relative to the workspace root and keep the same layout
+in the archive.
+
+`post-build` is one command and its arguments, or `[]` to skip it. It runs from
+the workspace root once per package, after that package's binaries are in place.
+The package's `build-args` are appended to the command arguments. The hook
+receives `DIST_PACKAGE`, `DIST_BIN_NAMES` (one binary name per line),
+`DIST_MANIFEST_PATH`, `DIST_TARGET`, `DIST_STAGING_DIR`, and
+`DIST_PACKAGE_COUNT`. The generated bin project uses this hook to add
+completions, man pages, and a third-party license report.
+
+For a workspace with multiple configs, pass the one to build explicitly.
+
+```console
+mise run build:dist .config/dist/tools.json --target x86_64-unknown-linux-gnu
+```
+
+The staged files are available under
+`target/dist-build/<config>/<target>/package/`, and the archive is written to
+`target/dist/`. A release passes the tag version with `--version`. Local builds
+use the crate version for a single package and `dev` for a bundle when no
+version is given.
 
 ## Releases
 
 Before your first release, complete [Configure GitHub](#configure-github) and
-[Configure Crates.io](#configure-cratesio). Every release follows the same steps
-below.
+[Configure Crates.io](#configure-cratesio) for each crate you publish.
 
-1. Record notable changes in `CHANGELOG.md`.
-2. Preview the release from the generated project:
+1. Record notable changes in the crate's `CHANGELOG.md`.
+2. Preview the release from the workspace root:
 
    ```console
-   mise exec -- cargo release patch -vv
+   mise exec -- cargo release patch --package YOUR_CRATE -vv
    ```
 
    Replace `patch` with the desired version increment or an explicit version.
@@ -230,7 +261,7 @@ below.
    and the same version arguments:
 
    ```console
-   mise exec -- cargo release patch -vv --execute
+   mise exec -- cargo release patch --package YOUR_CRATE -vv --execute
    ```
 
 4. Approve the `crates-io` deployment in GitHub Actions when requested, and wait
@@ -240,6 +271,17 @@ below.
 pre-release checks, and pushes the commit and tag. GitHub Actions checks the
 project, builds and attests binary archives, publishes the crate using Trusted
 Publishing, and publishes the GitHub release.
+
+Release workspace crates one at a time in dependency order. Confirm that the new
+version of a dependency is available on crates.io before releasing a crate that
+requires it.
+
+The workspace root crate uses tags like `v1.2.3` and
+`.config/dist/default.json`. A workspace member named `foo` uses tags like
+`foo-v1.2.3` and `.config/dist/foo.json`. The tag prefix must match the Cargo
+package name, and `default` is reserved for tags without a prefix. Commit a dist
+config for each crate you release. Use `{"enabled": false}` for releases without
+archives.
 
 ## License
 
@@ -271,10 +313,7 @@ This repository borrows many components from [rust-github/template].
 [mise]: https://mise.jdx.dev/
 [rustup]: https://rustup.rs/
 [GitHub CLI]: https://cli.github.com/
-[release-bin]: ./template/.github/workflows/release.bin.yml
-[release-lib]: ./template/.github/workflows/release.lib.yml
-[dist-workflow]: ./template/.github/workflows/reusable-build-dist.bin.yml
-[ci-bin]: ./template/.github/workflows/ci.bin.yml
-[ci-lib]: ./template/.github/workflows/ci.lib.yml
+[release]: ./template/.github/workflows/release.yml
+[ci]: ./template/.github/workflows/ci.yml
 [audit]: ./template/.github/workflows/audit.yml
 [rust-github/template]: https://github.com/rust-github/template

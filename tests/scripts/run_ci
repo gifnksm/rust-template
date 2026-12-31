@@ -16,7 +16,11 @@ bin | lib) ;;
     ;;
 esac
 
-MISE_TRUSTED_CONFIG_PATHS="$PWD" mise run ci
+export MISE_TRUSTED_CONFIG_PATHS="$PWD"
+mise run ci
+archive="$(mise run build:dist)"
 if [[ "${crate_type}" == "bin" ]]; then
-    ./scripts/build-dist
+    [[ -s "${archive}" ]]
+else
+    [[ -z "${archive}" ]]
 fi
