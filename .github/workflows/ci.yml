@@ -48,7 +48,7 @@ jobs:
         with:
           github_token: ${{ github.token }}
           persist_github_token: true
-      - run: MISE_LOCKED=false cargo generate --name "${PROJECT_NAME}" --path "template" --template-values-file tests/template_values.toml "--${CRATE_TYPE}" --allow-commands
+      - run: MISE_LOCKED=false cargo generate --name "${PROJECT_NAME}" --path "template" --template-values-file tests/template_values.toml "--${CRATE_TYPE}" --force-git-init --allow-commands
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -58,10 +58,6 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           cd "${PROJECT_NAME}"
-          git init
-          cargo generate-lockfile
-          gh actions-lock
-          mise lock
           git config --local user.name "Dummy User"
           git config --local user.email "dummy@example.com"
           git add .

@@ -1,7 +1,9 @@
 [hooks]
 post = ["post-script.rhai"]
+final = ["final-hook.rhai"]
 
 [template]
+cargo_generate_version = ">=0.26.1"
 exclude = [".github/workflows/*.yml", ".config/mise/tasks/*.toml", ".config/mise/config.toml"]
 
 [conditional.'crate_type == "lib"']

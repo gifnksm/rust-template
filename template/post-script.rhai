@@ -23,8 +23,3 @@ for file in file_map {
         file::delete(delete);
     }
 }
-
-system::command("cargo", ["generate-lockfile"]);
-system::command("gh", ["actions-lock"]);
-system::command("mise", ["run", "format:markdown"]);
-system::command("mise", ["run", "sync:markdown", "--allow-no-vcs"]);

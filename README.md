@@ -71,8 +71,8 @@ release workflows. Complete both configurations before your
 1. Install [Rust via rustup][rustup], [`mise`][mise], [GitHub CLI], Git, Bash 5
    or newer, and [`jq`][jq]. On macOS, install a recent Bash rather than using
    the system Bash.
-2. Prepare the Rust toolchains, install `cargo-generate`, authenticate with
-   GitHub, and install the Actions lockfile extension:
+2. Prepare the Rust toolchains, install `cargo-generate` 0.26.1 or newer,
+   authenticate with GitHub, and install the Actions lockfile extension:
 
    ```console
    rustup toolchain install stable --profile minimal
@@ -94,19 +94,22 @@ release workflows. Complete both configurations before your
      template --bin --allow-commands
    ```
 
-   Use `--lib` instead of `--bin` for a library. `--allow-commands` enables the
-   template's setup hook.
-2. In the generated project directory, prepare the tool lockfile and commit the
-   generated files:
+   Use `--lib` instead of `--bin` for a library. `--allow-commands` lets the
+   template's final hook generate lockfiles, trust the generated mise
+   configuration on this machine, and format and synchronize Markdown.
+2. In the generated project directory, commit the generated files:
 
    ```console
    cd YOUR_PROJECT
-   mise trust
-   mise lock
    git branch -M main
    git add .
    git commit -m "Initial commit"
    ```
+
+   If the final hook fails, the generated files are already in place. Resolve
+   the error, then run the failed command and the remaining commands from
+   [the final hook](./template/final-hook.rhai) in the generated project
+   directory.
 
 ### Configure GitHub
 
