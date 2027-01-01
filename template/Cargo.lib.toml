@@ -54,6 +54,23 @@ pedantic = { level = "warn", priority = -1 }
 # Cargo group
 cargo_common_metadata = "allow"  # TODO: Before publishing, set package.keywords and package.categories, then remove this override.
 
+# Restriction group
+allow_attributes = "warn"
+exhaustive_enums = "warn"
+exhaustive_structs = "warn"
+
+[lints.rust]
+missing_copy_implementations = "warn"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+unnameable_types = "warn"
+unreachable_pub = "warn"
+unused_extern_crates = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+unused_qualifications = "warn"
+
 [profile.dev]
 # for faster development iterations
 debug = "line-tables-only"
